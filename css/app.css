@@ -546,3 +546,11 @@ table.acts td.ab .btn+.btn{margin-left:6px}
 .lghulp{font-size:12px;color:var(--mute);margin:4px 0 0}
 #lgUit{margin-top:12px}
 body.lezen [data-done],body.lezen [data-edit],body.lezen [data-plan],body.lezen [data-stop],body.lezen #notebtn{display:none!important}
+
+/* langere namen in Voor wie */
+table.leads.rlist col.w-wie{width:160px}
+table.leads.rlist col.w-va{width:15%}
+table.leads.rlist col.w-omv{width:19%}
+.pers{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.pers i{flex:none}
+table.leads td .pers{white-space:normal;line-height:1.25}
