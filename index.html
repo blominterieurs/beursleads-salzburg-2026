@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beursleads Messe Salzburg 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css?v=29">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="loader" id="loader"><div>
+<p class="lg-brand">Blom</p><h2>Beursleads Salzburg 2026</h2>
+<p id="loadmsg">Bezig met laden…</p>
+<form id="lgForm" class="lgform" hidden autocomplete="on">
+<label>E-mailadres<input id="lgMail" type="email" autocomplete="username" placeholder="naam@blominterieurs.nl" required></label>
+<label>Wachtwoord<input id="lgWw" type="password" autocomplete="current-password" required></label>
+<p class="lgfout" id="lgFout" aria-live="polite"></p>
+<button class="btn dark" id="lgOk" type="submit">Inloggen</button>
+<p class="lghulp">Nog geen wachtwoord, of vergeten? Ga naar de <a href="https://blominterieurs.github.io/">startpagina</a>.</p>
+</form>
+<button class="btn" id="lgUit" type="button" hidden>Uitloggen</button>
+</div></div>
+
+
+<header class="top" id="topband">
+<div class="wrap hero"><div class="hrow">
+<div><div><span class="brand">Blom</span><span class="kicker">Alles für den Gast · Messe Salzburg · 7 t/m 10 november 2026</span></div>
+<h1 id="htitle">Beursleads Salzburg 2026</h1></div>
+<div class="kpis" id="kpis" aria-label="Kerncijfers"></div>
+</div>
+<div class="navrow"><nav class="tabs" aria-label="Overzichten"><a href="#relaties" id="tabR">Relaties</a><a href="#acties" id="tabA">Acties</a></nav><div class="who" id="who"></div></div>
+</div>
+<div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Kaart met alle beursleads"></div><button type="button" class="homebtn" id="zhome" aria-label="Alle relaties in beeld">Alles in beeld</button><div class="cap" id="mapcap"></div></div>
+</header>
+
+<div class="legend" id="legend" aria-label="Categorieën, klik om te filteren"></div>
+<nav class="filters" id="filters" aria-label="Filters">
+<div class="wrap frow">
+<input id="q" type="search" placeholder="Zoek bedrijf, persoon, plaats of product" aria-label="Zoeken">
+<span class="count" id="count"></span>
+</div>
+</nav>
+
+<main class="wrap list" id="actview">
+<div class="abar" id="abar"></div>
+<div id="agroups"></div>
+<p class="note">Acties, afrondingen en notities staan los van het Excel en worden voorlopig in deze browser bewaard.</p>
+</main>
+
+<main class="wrap list" id="overview" hidden>
+<div id="groups"></div>
+<p class="note">Bron: <span id="srcname"></span>. De gegevens van de relaties worden alleen getoond; wijzigingen doe je in het Excelbestand en daarna ververs je de pagina. Logo's en foto's komen van de eigen website van de relatie. Posities staan in het tabblad Locaties.</p>
+</main>
+
+<section class="detail" id="detail" hidden>
+<div class="dbar"><div class="wrap">
+<button class="btn" id="back" type="button">← Overzicht</button>
+<button class="btn" id="prev" type="button" aria-label="Vorige relatie">Vorige</button>
+<button class="btn" id="next" type="button" aria-label="Volgende relatie">Volgende</button>
+<span class="pos" id="pos"></span>
+</div></div>
+<div class="wrap lead" id="lead"></div>
+</section>
+</section>
+
+
+<dialog id="dlg"></dialog>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="js/vendor/supabase-2.118.0.js"></script>
+<script src="js/config.js?v=1"></script>
+<script src="js/opslag.js?v=1"></script>
+<script src="js/app.js?v=56"></script>
+</body>
+</html>

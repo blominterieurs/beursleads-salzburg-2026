@@ -1,0 +1,8 @@
+# Geen relatiegegevens in de repository: het Excel en de logo's en foto's staan in de afgeschermde database
+# (Supabase, schema beursleads_2026) en komen pas na het inloggen in de pagina.
+data/
+img/
+# Werkbestanden en instructies voor lokaal werken
+CLAUDE.md
+.claude/
+.DS_Store
