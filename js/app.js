@@ -358,26 +358,30 @@ function renderList(){
 let AF={wie:''};
 const openActs=()=>Object.values(ACT).filter(a=>!a.done&&BYNR[a.nr]);
 function kpisA(){
-  const a=openActs().filter(x=>!AF.wie||x.wie===AF.wie),n=k=>a.filter(x=>stOf(x)===k).length,z=D.filter(o=>leadSt(o)==='geen').length;
-  const done=Object.values(ACT).filter(x=>x.done&&(!AF.wie||x.wie===AF.wie)).length;
-  $('kpis').innerHTML=kpiHtml([[a.length,'open acties'+(AF.wie?' '+naamVan(AF.wie).split(' ')[0]:'')],[n('laat'),'te laat',n('laat')],[n('vandaag'),'vandaag'],[n('week'),'deze week'],[z,'relaties zonder actie',z],[done,'afgerond']]);
+  const W=AF.wie==='__geen'?'':AF.wie;
+  const a=openActs().filter(x=>!W||x.wie===W),n=k=>a.filter(x=>stOf(x)===k).length,z=D.filter(o=>leadSt(o)==='geen').length;
+  const done=Object.values(ACT).filter(x=>x.done&&(!W||x.wie===W)).length;
+  $('kpis').innerHTML=kpiHtml([[a.length,'open acties'+(W?' '+naamVan(W).split(' ')[0]:'')],[n('laat'),'te laat',n('laat')],[n('vandaag'),'vandaag'],[n('week'),'deze week'],[z,'relaties zonder actie',z],[done,'afgerond']]);
 }
 const relCell=o=>'<div class="rel">'+logoHtml(o)+'<div><a class="co" href="#'+keyOf(o)+'">'+esc(o.bedrijf)+'</a><span class="sub"><i class="cdot" style="background:'+CC[o.cat]+'"></i>'+esc(['Categorie '+o.cat,o.geo?.plaats||o.plaats].filter(Boolean).join(' · '))+'</span></div></div>';
 function renderActs(){
   if(!D.length)return;
   const open=openActs(),cnt=w=>open.filter(a=>!w||a.wie===w).length;
-  $('abar').innerHTML='<span class="albl">Acties voor</span>'+['',...new Set([...USERS.map(u=>u.email),...open.map(a=>a.wie)])].map(w=>'<button type="button" class="chip'+(AF.wie===w?' on':'')+'" data-w="'+esc(w)+'">'+(w?esc(naamVan(w)):'Iedereen')+'<b>'+cnt(w)+'</b></button>').join('');
+  $('abar').innerHTML='<span class="albl">Acties voor</span>'+['',...new Set([...USERS.map(u=>u.email),...open.map(a=>a.wie)])].map(w=>'<button type="button" class="chip'+(AF.wie===w?' on':'')+'" data-w="'+esc(w)+'">'+(w?esc(naamVan(w)):'Iedereen')+'<b>'+cnt(w)+'</b></button>').join('')+
+    '<button type="button" class="chip chip-geen'+(AF.wie==='__geen'?' on':'')+'" data-w="__geen">Nog niet toebedeeld<b>'+D.filter(o=>leadSt(o)==='geen').length+'</b></button>';
+  const GEEN=AF.wie==='__geen';
   const mine=open.filter(a=>!AF.wie||a.wie===AF.wie).sort((a,b)=>String(a.datum).localeCompare(String(b.datum)));
   const row=a=>{const o=BYNR[a.nr],st=stOf(a);
     return '<tr class="row" data-k="'+keyOf(o)+'"><td class="ad">'+dl(a)+'</td><td class="aw">'+esc(a.tekst)+'</td><td>'+pers(a.wie)+'</td><td>'+relCell(o)+'</td><td class="ab"><button type="button" class="btn dark" data-done="'+a.id+'">Afronden</button></td></tr>'};
-  let h=['laat','vandaag','week','later'].map(k=>{const rs=mine.filter(a=>stOf(a)===k);if(!rs.length)return '';
+  let h=GEEN?'':['laat','vandaag','week','later'].map(k=>{const rs=mine.filter(a=>stOf(a)===k);if(!rs.length)return '';
     return '<section class="group'+(k==='laat'?' late':'')+'"><h2>'+ST[k]+' <span>'+(rs.length===1?'1 actie':rs.length+' acties')+'</span></h2><div class="scroll"><table class="leads stack acts"><thead><tr><th>Datum</th><th>Wat</th><th>Voor wie</th><th>Relatie</th><th>Afronden</th></tr></thead><tbody>'+rs.map(row).join('')+'</tbody></table></div></section>'}).join('');
-  if(!mine.length)h='<p class="empty">Er staan geen open acties'+(AF.wie?' voor '+esc(naamVan(AF.wie)):'')+'.</p>';
+  if(GEEN)h='';
+  else if(!mine.length)h='<p class="empty">Er staan geen open acties'+(AF.wie?' voor '+esc(naamVan(AF.wie)):'')+'.</p>';
   const zon=D.filter(o=>leadSt(o)==='geen').sort((a,b)=>a.cat-b.cat);
-  if(zon.length)h+='<section class="group late"><h2>Relaties zonder vervolgactie <span>'+zon.length+' relaties, voor het hele team</span></h2><div class="scroll"><table class="leads stack acts"><thead><tr><th>Relatie</th><th>Op de beurs genoteerd</th><th>Plannen</th></tr></thead><tbody>'+
+  if(zon.length)h+='<section class="group late"><h2>'+(GEEN?'Nog niet toebedeeld':'Relaties zonder vervolgactie')+' <span>'+zon.length+' relaties zonder actie voor Sylvia, Andreas of Nicole</span></h2><div class="scroll"><table class="leads stack acts"><thead><tr><th>Relatie</th><th>Op de beurs genoteerd</th><th>Plannen</th></tr></thead><tbody>'+
     zon.map(o=>'<tr class="row" data-k="'+keyOf(o)+'"><td>'+relCell(o)+'</td><td class="aw">'+(hint(o)?esc(hint(o).slice(0,110))+(hint(o).length>110?' …':''):'<span class="sub">niets genoteerd</span>')+(o.planning?'<span class="sub">'+esc(o.planning.slice(0,80))+'</span>':'')+'</td><td class="ab"><button type="button" class="btn" data-plan="'+o.nr+'">Actie plannen</button><button type="button" class="btn stopbtn" data-stop="'+o.nr+'">Niks meer mee doen</button></td></tr>').join('')+'</tbody></table></div></section>';
   const done=Object.values(ACT).filter(a=>a.done&&BYNR[a.nr]&&(!AF.wie||a.wie===AF.wie)).sort((a,b)=>String(b.done.ts).localeCompare(String(a.done.ts)));
-  if(done.length)h+='<details class="group donegrp"><summary><h2>Afgeronde acties <span>'+done.length+(done.length>50?', de laatste 50':'')+'</span></h2></summary><div class="scroll"><table class="leads stack acts"><thead><tr><th>Afgerond op</th><th>Wat</th><th>Uitkomst</th><th>Door</th><th>Relatie</th></tr></thead><tbody>'+
+  if(done.length&&!GEEN)h+='<details class="group donegrp"><summary><h2>Afgeronde acties <span>'+done.length+(done.length>50?', de laatste 50':'')+'</span></h2></summary><div class="scroll"><table class="leads stack acts"><thead><tr><th>Afgerond op</th><th>Wat</th><th>Uitkomst</th><th>Door</th><th>Relatie</th></tr></thead><tbody>'+
     done.slice(0,50).map(a=>{const o=BYNR[a.nr];return '<tr class="row" data-k="'+keyOf(o)+'"><td class="ad">'+fmtTs(a.done.ts)+'</td><td class="aw"><span class="yes">'+esc(a.tekst)+'</span></td><td>'+esc(a.done.tekst)+'</td><td>'+pers(a.done.door||a.wie)+'</td><td>'+relCell(o)+'</td></tr>'}).join('')+'</tbody></table></div></details>';
   $('agroups').innerHTML=h;
   if(lastOv==='acties'&&$('detail').hidden)kpisA();
